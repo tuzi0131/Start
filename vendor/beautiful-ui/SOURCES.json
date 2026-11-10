@@ -1,0 +1,15 @@
+{
+  "source": "https://www.beautifului.dev/",
+  "license": "https://www.beautifului.dev/license",
+  "retrieved": "2026-11-05",
+  "method": "Official View code source strings in page sources prop; preserved unmodified",
+  "sha256": {
+    "search.tsx": "9fdb3720c5bc06f62915317f967f7ae0fe340e4f9c6181731794558e2248b3bf",
+    "code-block.tsx": "8a6226378fae2334cc3070abf3b768cc09c99e47f711cca4db013a3441b5abe5",
+    "sidebar-nav.tsx": "06a0685ab35c16789231ee1947b4efd7f49adc50ae1f0ce4e0f7a2f2e35a6a59",
+    "prompt-bar.tsx": "1f2ff02adae3f1fe80b00fd0ef1c54c3558e8638502c1b7d71b1d0000dfceb5a",
+    "fine-tune-card.tsx": "fb8df4d8c5aabbb399d115b143af39fcf3bf8a00b77bd7375a01a77ee8e93c24",
+    "thinking-state.tsx": "3d73617406120fad93fd15c67054a59debb9e43ccd385a21e2f48a7fb4036e24",
+    "approval-card.tsx": "5e90ba19b79f4d385a34e9cf703b15e819c72df93d70a72c8c01aa85d500ca95"
+  }
+}

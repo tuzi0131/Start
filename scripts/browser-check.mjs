@@ -1,0 +1,11 @@
+import {chromium} from '@playwright/test';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:960}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:4317');await page.getByText('把需求，变成界面。').waitFor();await page.getByText('做一个客户管理页面，包含搜索、状态筛选和新增客户弹窗').click();assert.match(await page.getByRole('textbox',{name:'产品需求'}).inputValue(),/客户管理/);
+await page.screenshot({path:'data/workbench.png',fullPage:true});
+assert.equal((await page.request.get('http://127.0.0.1:4317/api/projects')).status(),403);
+await page.setContent('<iframe sandbox="allow-scripts" title="test"></iframe>');await page.locator('iframe').evaluate((el,html)=>el.srcdoc=html,await fs.readFile('data/test-preview.html','utf8'));
+const frame=page.frameLocator('iframe');await frame.getByRole('button',{name:'0',exact:true}).click();await frame.getByRole('button',{name:'1',exact:true}).waitFor();
+assert.equal(errors.length,0,errors.join('\n'));console.log('PASS: workbench, prompt selection, unauthorized API 403, sandboxed React hooks and Semi interaction.');await browser.close();

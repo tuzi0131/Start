@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["title","summary","code","assumptions"],"properties":{"title":{"type":"string"},"summary":{"type":"string"},"code":{"type":"string"},"assumptions":{"type":"array","items":{"type":"string"}}}}

@@ -1,0 +1,68 @@
+/* Home-scoped integration; task conversations and previews retain their layout.
+   The hero row keeps its intrinsic height; only the copy row overlaps its lower edge. */
+.immersive-home{background:#07090c;color:#eeeae4;height:100dvh;min-height:0;overflow:hidden}
+.immersive-home main{min-width:0;min-height:0;display:flex;flex-direction:column}
+.immersive-home header{height:60px;min-height:60px;background:#07090c;border-bottom-color:#ffffff0a}
+.immersive-home .primary-nav,.immersive-home .sidebar{background:#0a0d10;height:100%;position:static}
+.immersive-home .primary-nav{width:52px;padding:22px 4px}
+.immersive-home .sidebar{width:216px;padding-top:24px}
+.immersive-home .brand{font-size:24px;gap:10px}.immersive-home .studio-logo{width:32px;height:32px}
+.immersive-home .home-workspace{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:max-content auto auto auto auto;justify-items:center;align-content:start;gap:0;height:auto;min-height:0;flex:1;overflow:auto;padding:0 0 40px;background:#07090c;isolation:isolate}
+.black-hole-hero{grid-row:1;position:relative;width:100%;max-width:1280px;aspect-ratio:3/1;min-height:210px;overflow:hidden;background:#07090c}
+.black-hole-scene{position:absolute;top:0;left:50%;transform:translateX(-50%);width:max(100%,660px);aspect-ratio:3/1;background:#000}
+.black-hole-scene:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#07090c00 82%,#07090c 100%),linear-gradient(90deg,#07090c,transparent 6%,transparent 94%,#07090c)}
+.black-hole-still,.black-hole-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.black-hole-canvas{opacity:0}.black-hole-scene.ready[data-mode="motion"] .black-hole-canvas{opacity:1}
+
+
+
+
+
+.immersive-home .home-workspace h1{grid-row:2;position:relative;display:block;overflow:visible;text-align:center;color:#eeeae4;font-size:clamp(30px,3.5vw,50px);font-weight:500;line-height:1.25;letter-spacing:.01em;margin:clamp(-112px,-8vw,-72px) 24px 25px;max-width:100%}
+
+.immersive-home .welcome-subtitle{display:block;font-size:13px;line-height:1.6;color:#92969d;margin-top:15px;letter-spacing:0}
+.immersive-home .home-workspace .composer{grid-row:3;width:calc(100% - 64px);max-width:720px;border-radius:14px;background:#101317;border:1px solid #ffffff20;padding:16px 18px;backdrop-filter:none;box-shadow:0 14px 42px #0003;margin:0}
+.immersive-home .home-workspace .composer .semi-input-textarea{background:transparent!important;min-height:90px!important;font-size:14px;line-height:1.65;color:#e9e7e1}
+.immersive-home .composer:focus-within{border-color:#a89d876b;box-shadow:0 0 0 3px #a89d870a,0 14px 42px #0003}
+.immersive-home .composer .semi-input-textarea::placeholder{color:#777e87}.immersive-home .composer-footer>span{color:#9b9da1}
+.immersive-home .composer-footer .bui-action{background:#e8e2d5;border-color:#e8e2d5;color:#242623}.immersive-home .composer-footer .bui-action:disabled{background:#282b2d;border-color:#35383a;color:#81858b}
+.immersive-home .home-workspace .starter{grid-row:4;width:calc(100% - 64px);max-width:720px;grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 0;gap:10px}
+.immersive-home .home-workspace .starter>span{font-size:11px;color:#92969d;margin-bottom:2px}
+.immersive-home .home-workspace .starter button{background:#0e1115;border-color:#ffffff12;border-radius:9px;min-height:108px;padding:14px 12px;backdrop-filter:none;transform:none;text-align:left}
+.immersive-home .home-workspace .starter button strong{font-size:12px;color:#d6d7d9;font-weight:500}.immersive-home .home-workspace .starter button>span{font-size:11px;color:#818995;line-height:1.7}.immersive-home .home-workspace .starter button>b{display:none}
+.immersive-home .home-workspace .progress-slot,.immersive-home .home-workspace .error{grid-row:5;width:calc(100% - 64px);max-width:720px}
+@media(hover:hover){.immersive-home .home-workspace .starter button:hover{background:#171b20;border-color:#ffffff28;transform:none}}
+@media(max-width:1100px) and (min-width:851px){.immersive-home .sidebar{width:192px}.immersive-home .home-workspace .starter{grid-template-columns:repeat(2,minmax(0,1fr))}.immersive-home .home-workspace .starter button{min-height:84px}}
+@media(max-width:850px){
+ .shell.immersive-home{height:auto;min-height:100dvh;overflow:visible;flex-direction:column;flex-wrap:nowrap}
+ .immersive-home .primary-nav{flex-direction:row;width:100%;height:48px;padding:4px 14px;flex-shrink:0}
+ .immersive-home main{width:100%;overflow:visible;flex:none}.immersive-home header{height:56px;min-height:56px;padding:0 14px;gap:8px}
+ .immersive-home header .semi-tag{display:none}.immersive-home .breadcrumb{max-width:none;font-size:11px}.immersive-home header .bui-action{font-size:11px;min-height:32px}
+ .immersive-home .mobile-projects{padding:8px 14px;background:#07090c}
+ .immersive-home .mobile-projects .bui-action{background:#151a20;border-color:#ffffff1c;color:#ccd1d6}
+ .immersive-home .home-workspace{height:auto;min-height:0;overflow:visible;padding:0 0 32px;flex:none}
+ .black-hole-hero{min-height:220px}
+
+ .immersive-home .home-workspace h1{font-size:32px;margin:-32px 18px 24px}.immersive-home .welcome-subtitle{font-size:12px;margin-top:12px}
+ .immersive-home .home-workspace .composer,.immersive-home .home-workspace .starter,.immersive-home .home-workspace .progress-slot,.immersive-home .home-workspace .error{width:calc(100% - 36px)}
+ .immersive-home .home-workspace .composer{padding:14px}.immersive-home .home-workspace .composer .semi-input-textarea{font-size:16px}
+ .immersive-home .home-workspace .starter{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}.immersive-home .home-workspace .starter button{min-height:102px;padding:12px}
+}
+
+/* Restore the approved scenario cards: line icon, number and short description. */
+.immersive-home .home-workspace .start-scenarios{gap:11px;margin-top:29px}
+.start-scenarios .scenario-heading{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:2px}
+.start-scenarios .scenario-heading h2{font-size:12px;font-weight:400;line-height:20px;color:#9298a2;margin:0}
+.start-scenarios .scenario-heading>span{font-size:10px;color:#626a75;white-space:nowrap}
+.immersive-home .home-workspace .start-scenarios .scenario-card{position:relative;padding:16px;min-height:130px;border-radius:9px;border:1px solid #ffffff0e;background:linear-gradient(135deg,#ffffff04,#ffffff01);background-color:#0e1014;transition:background-color .2s,border-color .2s}
+.immersive-home .home-workspace .start-scenarios .scene-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;color:#a0a3a8;line-height:1}
+.start-scenarios .scenario-icon{display:block;width:19px;height:19px;flex-shrink:0}
+.start-scenarios .scene-top>span{font:9px/1 monospace;color:#626a75}
+.immersive-home .home-workspace .start-scenarios strong{display:block;font-size:12px;font-weight:500;color:#c6c9d0;margin:0}
+.immersive-home .home-workspace .start-scenarios .scene-description{display:block;font-size:10px;line-height:1.5;color:#818995;margin-top:7px;letter-spacing:-.2px}
+.start-scenarios .scene-arrow{position:absolute;right:12px;top:16px;width:13px;height:19px;color:#c6c9d0;opacity:0;transform:translateX(-3px);transition:opacity .18s,transform .18s}
+@media(hover:hover) and (pointer:fine){.immersive-home .home-workspace .start-scenarios .scenario-card:hover:enabled{background-color:#181a1f;border-color:#bfa98755}.start-scenarios .scenario-card:hover:enabled .scene-arrow{opacity:.7;transform:none}.start-scenarios .scenario-card:hover:enabled .scene-top>span{opacity:0}}
+@media(max-width:850px){.immersive-home .home-workspace .start-scenarios .scenario-card{padding:15px 13px;min-height:124px}.start-scenarios .scenario-heading h2{font-size:11px}.start-scenarios .scenario-heading>span{font-size:9px}}
+
+/* Match the rendered camera framing when reduced motion uses the still. */
+.black-hole-still{transform:translateX(-4.4%)}

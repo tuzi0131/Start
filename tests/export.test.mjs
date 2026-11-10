@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{exportZip}from'../server/export.mjs';
+test('export produces a ZIP with runnable source',async()=>{const zip=await exportZip({title:'Test',summary:'summary',code:'export default function App(){return null}',assumptions:[],prompt:'test',html:'<!doctype html>'});assert.equal(zip.subarray(0,2).toString(),'PK');for(const file of ['App.tsx','package.json','main.tsx','theme.css'])assert.ok(zip.includes(Buffer.from(file)));});

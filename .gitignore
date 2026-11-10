@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env*
+!.env.example
+data/
+test-results/
+playwright-report/
+
+# Machine-local files, caches and credentials
+.DS_Store
+._*
+*.log
+*.tsbuildinfo
+.cache/
+coverage/
+.codex/
+.aws/
+credentials/
+secrets/
+*.pem
+*.key
+.cursor/worktrees.json
+*.code-workspace

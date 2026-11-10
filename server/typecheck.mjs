@@ -1,0 +1,3 @@
+import fs from 'node:fs/promises';import path from 'node:path';import{execFile}from'node:child_process';import{promisify}from'node:util';
+const run=promisify(execFile);
+export async function typecheck(code,dir){const file=path.join(dir,'Generated.tsx');await fs.writeFile(file,code);try{await run(path.resolve('node_modules/.bin/tsc'),['--ignoreConfig','--noEmit','--jsx','react','--moduleResolution','bundler','--module','esnext','--target','ES2022','--esModuleInterop','--skipLibCheck','--strict',file],{timeout:20000,maxBuffer:100000});}catch(e){throw Error('Semi / TypeScript 类型检查失败：'+String(e.stdout||e.message).slice(0,6000));}}
