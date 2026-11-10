@@ -5,9 +5,12 @@
 .rail-home img{display:block;width:26px;height:26px;object-fit:contain}
 .immersive-home .rail-home img{filter:invert(1)}
 .rail-divider{display:block;width:22px;height:1px;background:#83918a26;margin:5px auto 9px}
+.shell .primary-nav .rail-settings{margin-top:auto}
 .shell .sidebar{width:248px;padding:20px 12px 12px}
 .shell .sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 22px;padding:0 4px 0 10px;min-height:34px}
 .shell .sidebar-heading .brand{font-size:24px;font-weight:650;letter-spacing:-.6px;margin:0;padding:0;line-height:34px}
+.shell button.running-task{width:100%;margin:0 0 8px;border:0;border-radius:8px;background:transparent;font:inherit;text-align:left;cursor:pointer}
+.shell button.running-task:hover{background:#ffffff0c}
 .sidebar-heading-actions{display:flex;align-items:center;gap:3px}
 .shell .sidebar-icon{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#77817f;cursor:pointer;padding:6px}
 .sidebar-icon svg{display:block;width:21px;height:21px}
@@ -25,7 +28,7 @@
 .immersive-home.sidebar-collapsed .sidebar:not([hidden]){background:#101317;border-color:#ffffff16;box-shadow:12px 12px 44px #0008}
 .shell.sidebar-collapsed .sidebar .sidebar-bottom{margin-top:auto}
 @media(max-width:850px){
- .shell .primary-nav{gap:6px;height:48px;min-height:48px}.shell .primary-nav .rail-home{margin:0}.shell .primary-nav button{width:36px;height:36px}.rail-home img{width:24px;height:24px}.rail-divider{width:1px;height:20px;margin:0 3px}
+ .shell .primary-nav{gap:6px;height:48px;min-height:48px}.shell .primary-nav .rail-home{margin:0}.shell .primary-nav button{width:36px;height:36px}.rail-home img{width:24px;height:24px}.rail-divider{width:1px;height:20px;margin:0 3px}.shell .primary-nav .rail-settings{margin:0 0 0 auto}
  .sidebar-hover-edge{display:none}
  .shell .sidebar:not([hidden]),.shell.sidebar-collapsed .sidebar:not([hidden]){display:flex;position:fixed;left:8px;top:56px;bottom:8px;width:min(296px,calc(100vw - 32px));height:calc(100dvh - 64px);padding:18px 12px 14px;z-index:45;overflow:hidden;border:1px solid #dbe2db;border-radius:16px;box-shadow:12px 0 40px #0004;background:#f7f8f5}
  .immersive-home .sidebar:not([hidden]),.immersive-home.sidebar-collapsed .sidebar:not([hidden]){background:#101317;border-color:#ffffff16}

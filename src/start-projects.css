@@ -1,0 +1,45 @@
+/* 项目 page: task cards with thumbnails. Scoped to this page; home, sidebar and task workspace are untouched. */
+.section-page.start-projects-page{max-width:1180px}
+.start-projects{--sp-ink:#222a29;--sp-muted:#68736f;--sp-line:#e3e7e3;margin-top:20px}
+.start-projects .sp-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.start-projects .sp-header h1{margin:0;font-size:26px;line-height:1.3;letter-spacing:-.4px;color:var(--sp-ink)}
+.start-projects .sp-header p{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--sp-muted)}
+.start-projects .sp-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 16px}
+.start-projects .sp-toolbar .bui-search{flex:1;min-width:180px;max-width:360px}
+.start-projects .sp-toolbar .bui-picker{width:132px}
+.start-projects .sp-view{display:flex;gap:2px;margin-left:auto;padding:3px;border-radius:8px;background:#e7ebe5}
+.start-projects .sp-view button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:#66756b}
+.start-projects .sp-view button[aria-pressed=true]{background:#fff;color:#293e30;box-shadow:0 1px 3px #253d2910}
+.start-projects .sp-view svg{display:block;width:16px;height:16px}
+.start-projects .sp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.start-projects .sp-card{display:flex;flex-direction:column;width:100%;height:100%;padding:0;overflow:hidden;border:1px solid var(--sp-line);border-radius:12px;background:#fff;color:var(--sp-ink);font:inherit;text-align:left}
+.start-projects .sp-card:hover:enabled{border-color:#c9d3c9;box-shadow:0 4px 14px #253d2912}
+.start-projects .sp-card[aria-current]{border-color:#65836b;box-shadow:0 0 0 2px #65836b22}
+.start-projects .sp-card:disabled{cursor:not-allowed;opacity:.6}
+.start-projects .sp-thumb{display:block;flex-shrink:0;aspect-ratio:16/10;overflow:hidden;background:#eef1ec;border-bottom:1px solid var(--sp-line)}
+.start-projects .sp-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.start-projects .sp-thumb-empty{display:grid;place-items:center;height:100%;font-size:12px;color:#8a958c}
+.start-projects .sp-body{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 14px 14px}
+.start-projects .sp-body strong{overflow:hidden;font-size:14px;font-weight:600;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.start-projects .sp-prompt{display:-webkit-box;min-height:38px;overflow:hidden;font-size:12px;line-height:1.6;color:var(--sp-muted);-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.start-projects .sp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:11px;line-height:1.5;color:#7b867f;font-variant-numeric:tabular-nums}
+.start-projects .sp-status{display:inline-flex;align-items:center;gap:5px}
+.start-projects .sp-status:before{content:'';width:6px;height:6px;border-radius:50%;background:#aab3ac}
+.start-projects .sp-status.is-passed{color:#527966}.start-projects .sp-status.is-passed:before{background:#4f8a68}
+.start-projects .sp-status.is-warnings{color:#8a6a2a}.start-projects .sp-status.is-warnings:before{background:#c08a2e}
+.start-projects .sp-status.is-failed{color:#a04a40}.start-projects .sp-status.is-failed:before{background:#c0554a}
+.start-projects .sp-list.is-list{grid-template-columns:minmax(0,1fr);gap:8px}
+.start-projects .is-list .sp-card{flex-direction:row;align-items:stretch}
+.start-projects .is-list .sp-thumb{width:128px;border-bottom:0;border-right:1px solid var(--sp-line)}
+.start-projects .is-list .sp-body{flex:1;justify-content:center;gap:4px;padding:10px 14px}
+.start-projects .is-list .sp-prompt{min-height:0;-webkit-line-clamp:1}
+.start-projects .sp-empty{margin-top:20px;padding:40px 20px;border:1px dashed #d5ddd5;border-radius:12px;text-align:center;color:var(--sp-muted)}
+.start-projects .sp-empty strong{display:block;font-size:15px;color:var(--sp-ink)}
+.start-projects .sp-empty p{margin:4px 0 0;font-size:13px}
+@media(max-width:850px){
+ .start-projects .sp-toolbar .bui-search{flex-basis:100%;max-width:none}
+ .start-projects .sp-toolbar .bui-picker{flex:1;width:auto}
+ .start-projects .sp-list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+ .start-projects .sp-body{padding:10px 12px 12px}
+ .start-projects .is-list .sp-thumb{width:96px}
+}

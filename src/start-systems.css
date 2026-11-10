@@ -1,0 +1,28 @@
+.section-page.start-systems-page{max-width:1180px}
+.start-systems{--sys-ink:var(--ink,#222a29);--sys-muted:var(--ink-2,#68736f);--sys-line:var(--line,#e3e7e3);margin-top:8px;color:var(--sys-muted)}
+.start-systems h1,.start-systems h2,.start-systems h3{color:var(--sys-ink)}
+.start-systems .sys-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.start-systems h1{margin:12px 0 0;font-size:26px;line-height:1.3;letter-spacing:-.4px}
+.start-systems .sys-intro p,.start-systems .sys-coverage{margin:6px 0 0;font-size:13px;line-height:1.6}
+.start-systems .sys-layout{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px;margin-top:18px;min-height:420px}
+.start-systems .sys-list,.start-systems .sys-detail{min-width:0;border:1px solid var(--sys-line);border-radius:12px;background:var(--surface,#fff)}
+.start-systems .sys-list{display:flex;flex-direction:column;padding:12px;max-height:calc(100dvh - 230px);overflow:auto}
+.start-systems .sys-list ul,.start-systems .sys-components,.start-systems .sys-files,.start-systems .sys-limits{list-style:none;margin:0;padding:0}
+.start-systems .sys-list ul{margin-top:10px}
+.start-systems .sys-list button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;text-align:left}
+.start-systems .sys-list button strong{font-size:13px;font-weight:600;color:var(--sys-ink)}
+.start-systems .sys-list button span{font-size:11px;line-height:1.4;color:var(--sys-muted)}
+.start-systems .sys-list button[aria-current]{background:var(--hover,#e7eeeb)}
+.start-systems .sys-detail{padding:18px 20px 22px;max-height:calc(100dvh - 230px);overflow:auto;line-height:1.7}
+.start-systems .sys-detail h2{margin:0;font-size:20px}
+.start-systems .sys-detail h3{margin:18px 0 8px;font-size:13px}
+.start-systems .sys-mapping{margin:8px 0;color:var(--sys-ink)}
+.start-systems .sys-detail a{color:#c8b99b}
+.start-systems .sys-notes p{white-space:pre-wrap;margin:8px 0}
+.start-systems .sys-components li,.start-systems .sys-files li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--sys-line);font-size:13px}
+.start-systems .sys-components li span:first-child{color:var(--sys-ink)}
+.start-systems .sys-note,.start-systems .sys-limits,.start-systems .sys-empty{font-size:12px;line-height:1.6}
+.start-systems .sys-limits{margin-top:8px}
+.start-systems .sys-limits li{margin:4px 0}
+@media(hover:hover){.start-systems .sys-list button:hover{background:var(--hover,#e7eeeb)}}
+@media(max-width:850px){.start-systems .sys-layout{grid-template-columns:minmax(0,1fr)}.start-systems .sys-list,.start-systems .sys-detail{max-height:none}}

@@ -57,7 +57,10 @@
   --shadow-inset-field: inset 0 1px 2px oklch(0 0 0 / 0.12);
 }
 
-.immersive-home .bui-action {
+.immersive-home .bui-action,
+.studio-workspace,
+.studio-workspace .bui-action,
+body.studio-on {
   --page: oklch(0.209 0.004 264.477);
   --canvas: oklch(0.231 0.004 264.487);
   --surface: oklch(0.26 0.006 271.191);

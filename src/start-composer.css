@@ -12,16 +12,36 @@
 .start-composer .composer-tool{width:38px;height:38px;border-radius:50%;background:#ffffff06;color:#aeb2b9;display:grid;place-items:center;padding:0;transition:background .15s,color .15s}
 .composer-model{display:flex;align-items:center;gap:8px;min-height:38px;max-width:100%;padding:0 13px;border-radius:22px;background:#c6b28b10;color:#c8b99b;white-space:nowrap;font-size:12px;font-weight:500}.composer-model svg{width:19px;height:19px}
 .composer-agent{display:flex;align-items:center;gap:7px;padding:0 11px;height:36px;border-radius:20px;background:#ffffff04;color:#9a9ca6}.composer-agent i{width:7px;height:7px;background:#747a83;border-radius:50%;box-shadow:0 0 0 5px #747a8310}.composer-agent.is-connected i{background:#6fa28b;box-shadow:0 0 0 5px #6fa28b12}.composer-agent svg{width:18px;height:18px}
-.start-composer .composer-send{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;padding:0;background:#e4dfd4;color:#1b1e1e;transition:background .15s,transform .12s}.composer-send svg{width:23px;height:23px}.start-composer .composer-send:disabled{background:#30343a;color:#777e87;opacity:1}
-.composer-sending{width:17px;height:17px;border:1.5px solid #8d949a40;border-top-color:#c4ccd2;border-radius:50%;animation:composer-spin 1s linear infinite}@keyframes composer-spin{to{transform:rotate(360deg)}}
+@property --send-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.start-composer .composer-send{position:relative;isolation:isolate;display:grid;place-items:center;width:40px;height:40px;border:1.5px solid transparent;border-radius:50%;padding:0;background:#30343a;color:#8b919a;box-shadow:none;opacity:1}
+.start-composer .composer-send svg{width:23px;height:23px}
+.start-composer .composer-send.is-ready{background:#e4dfd4;color:#1b1e1e}
+.start-composer .composer-send.is-running{background:radial-gradient(circle at 50% 38%,#3c4148 0%,#191d22 64%,#101317 100%) padding-box,conic-gradient(from var(--send-angle),#e7f3a4,#9fd7ff,#d7b4ff,#f2a9c8,#f0d48a,#e7f3a4) border-box;box-shadow:inset 0 1px 0 #ffffff28,0 0 10px #c9a6ff66,0 0 16px #e7d27a40;animation:send-orb-spin 7s linear infinite;opacity:1}
+.start-composer .composer-send-mark{width:13px;height:13px;border-radius:3.5px;background:linear-gradient(180deg,#f7f4ee,#c5c1b8);box-shadow:0 1px 1px #0006}
+.start-composer .composer-send:disabled{background:#30343a;color:#777e87;border-color:transparent;box-shadow:none;animation:none;opacity:1}
+@keyframes send-orb-spin{to{--send-angle:360deg}}
 .start-composer-base{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:45px;padding:0 14px 1px;color:#93989e;font-size:11px}
+.start-composer-meta{display:flex;align-items:center;gap:8px;min-width:0}
+.composer-spec{display:inline-flex;align-items:center;gap:6px;max-width:168px;min-height:28px;padding:0 10px;border-radius:999px;background:#c6b28b12;color:#c8b99b;font-size:11px}
+.composer-spec span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.composer-spec svg{width:14px;height:14px}
 .start-composer-base>span{font-size:10px;color:#656d78;white-space:nowrap}
 .composer-workspace{position:relative}.composer-workspace summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px;list-style:none;user-select:none}.composer-workspace summary::-webkit-details-marker{display:none}.composer-workspace summary svg{width:16px;height:16px}.composer-workspace summary svg:last-child{width:13px;color:#727b85}
 .composer-workspace-menu{position:absolute;left:0;bottom:calc(100% + 7px);width:206px;padding:7px;border:1px solid #ffffff18;border-radius:12px;background:#1a1e25;box-shadow:0 12px 35px #0008;color:#cbd0d6;z-index:10}
 .workspace-current{display:block;padding:7px 9px 9px;color:#858e9a;font-size:10px}.composer-workspace-menu button{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:35px;width:100%;padding:7px 9px;border-radius:6px;color:inherit;background:transparent;text-align:left;font-size:12px}.composer-workspace-menu button span{color:#7b8593}
 .start-composer .composer-file-error{margin:10px 0 0;font-size:11px;line-height:1.6;color:#e5a994}
 .start-composer button:focus-visible,.composer-workspace summary:focus-visible{outline:2px solid #b8ac95;outline-offset:3px}
-@media(hover:hover){.start-composer .composer-tool:hover:enabled{background:#ffffff0d;color:#e2e3e5}.start-composer .composer-send:hover:enabled{background:#faf1de}.composer-workspace-menu button:hover{background:#ffffff08}.composer-workspace summary:hover{color:#d5d8dd}}
-@media(max-width:850px){.start-composer{width:calc(100% - 36px);border-radius:22px}.start-composer-surface{border-radius:20px;padding:17px 13px 13px}.start-composer textarea{font-size:16px;min-height:100px}.start-composer-toolbar{gap:8px}.start-composer-tools{gap:5px}.start-composer .composer-tool{width:34px;height:34px}.composer-model{font-size:11px;padding:0 10px;gap:6px;min-height:34px}.composer-model svg{width:16px;height:16px}.start-composer-actions{gap:7px}.composer-agent{height:32px;padding:0 9px;gap:0}.composer-agent svg{display:none}.start-composer .composer-send{width:36px;height:36px}.start-composer-base{padding:0 11px;gap:8px}.start-composer-base>span{font-size:9px}.composer-workspace summary{font-size:11px;gap:6px}}
+@media(hover:hover){.start-composer .composer-tool:hover:enabled{background:#ffffff0d;color:#e2e3e5}.start-composer .composer-send.is-ready:hover{background:#faf1de}.start-composer .composer-send.is-running:hover{box-shadow:inset 0 1px 0 #ffffff34,0 0 14px #d7b4ff88,0 0 18px #f0d48a55}.composer-workspace-menu button:hover{background:#ffffff08}.composer-workspace summary:hover{color:#d5d8dd}}
+.studio-workspace .task-workspace .start-composer{grid-row:auto;width:100%;max-width:none}
+.studio-workspace .task-workspace .footnote{display:none}
+.studio-workspace .task-workspace .start-composer-base{flex-wrap:wrap;row-gap:4px}
+.studio-workspace .version-strip{display:flex;gap:8px;overflow-x:auto;flex-shrink:0;margin:0 0 10px;padding-bottom:2px;scrollbar-width:thin}
+.studio-workspace .version-thumb{display:flex;flex-direction:column;gap:4px;flex:0 0 120px;padding:0;overflow:hidden;border:1px solid var(--studio-line,#ffffff16);border-radius:8px;background:#101317;color:var(--studio-muted,#9aa3a6);font:inherit;font-size:10px;text-align:left}
+.studio-workspace .version-thumb[aria-current]{border-color:#c8b99b;color:var(--studio-ink,#eeeae4)}
+.studio-workspace .version-thumb:disabled{cursor:not-allowed;opacity:.6}
+.studio-workspace .version-thumb-shot{display:grid;place-items:center;height:68px;background:#161a1e;color:#626a75}
+.studio-workspace .version-thumb-shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.studio-workspace .version-thumb>span:last-child{padding:0 8px 6px}
+@media(max-width:850px){.immersive-home .start-composer{width:calc(100% - 36px);border-radius:22px}.start-composer-surface{border-radius:20px;padding:17px 13px 13px}.start-composer textarea{font-size:16px;min-height:100px}.start-composer-toolbar{gap:8px}.start-composer-tools{gap:5px}.start-composer .composer-tool{width:34px;height:34px}.composer-model{font-size:11px;padding:0 10px;gap:6px;min-height:34px}.composer-model svg{width:16px;height:16px}.start-composer-actions{gap:7px}.composer-agent{height:32px;padding:0 9px;gap:0}.composer-agent svg{display:none}.start-composer .composer-send{width:36px;height:36px}.start-composer-base{padding:0 11px;gap:8px}.start-composer-base>span{font-size:9px}.composer-workspace summary{font-size:11px;gap:6px}}
 @media(max-width:360px){.composer-agent{display:none}.start-composer-base>span{display:none}}
-@media(prefers-reduced-motion:reduce){.composer-sending{animation:none}}
+@media(prefers-reduced-motion:reduce){.start-composer .composer-send.is-running{animation:none}}
