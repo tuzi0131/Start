@@ -1,4 +1,4 @@
-import {Disclosure} from './beautiful-ui/controls';
+import {Disclosure} from './components/ui';
 import React from 'react';
 export type Inspection={report:{status:string;checkedAt:string;runtimeErrors:string[];blockedRequests:string[];limitations:string[];viewports:{name:string;width:number;height:number;warnings:string[];empty:boolean;unnamedControls:number}[]};screenshots:Record<string,string>};
 export function Checks({inspection,evidence}:{inspection?:Inspection;evidence?:{family:string;semi:string;sourceUrl:string;currentNodeIds:string[];excludedLegacyIds:string[]}[]}){

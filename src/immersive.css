@@ -1,5 +1,5 @@
 /* Software workspace: one full-bleed particle field, quiet controls above it. */
-.immersive-home{isolation:isolate;background:#080b0e;padding:0;gap:0;color:#e4e9ec}
+.immersive-home{isolation:isolate;background:var(--shell-page);padding:0;gap:0;color:#e4e9ec}
 .immersive-home>.gravity-visual{position:fixed;inset:0;z-index:-1;width:100vw;height:100vh;border:0;border-radius:0;overflow:hidden;background:#080b0e;pointer-events:none}
 .immersive-home>.gravity-visual canvas{width:100%;height:100%}
 .immersive-home>.gravity-visual:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#080b0e80 0%,transparent 45%),linear-gradient(180deg,transparent 20%,#080b0e30 40%,#080b0ea0 80%)}
@@ -15,7 +15,7 @@
 .immersive-home .user>span{background:#ffffff12}.immersive-home .user small,.immersive-home .asset-link small{color:#8e9fa9}.immersive-home .figma-source{color:#9aaeb9}
 .immersive-home .bui-search{background:#ffffff04;border-color:#ffffff15;color:#8f9fa8}.immersive-home .bui-search input{color:#dce4e8}.immersive-home .bui-search input::placeholder{color:#8f9fa8}
 .immersive-home header .bui-action{background:#ffffff08;border-color:#ffffff19;color:#d2dade}
-.immersive-home .home-workspace{position:relative;display:grid;grid-template-columns:minmax(0,680px);align-content:center;min-height:calc(100vh - 68px);height:calc(100vh - 68px);padding:clamp(140px,24vh,260px) 40px 40px;gap:0;background:transparent;scrollbar-color:#53636d transparent}
+.immersive-home .home-workspace{position:relative;display:grid;grid-template-columns:minmax(0,680px);align-content:center;min-height:calc(100vh - 68px);height:calc(100vh - 68px);padding:clamp(140px,24vh,260px) 40px 40px;gap:0;background:transparent;scrollbar-color:var(--scroll-thumb) transparent}
 .immersive-home .home-workspace .canvas{display:none}
 .immersive-home .home-workspace h1{grid-row:1;color:#f0f3f5;font-size:36px;font-weight:550;letter-spacing:-1.2px;text-align:left;margin-bottom:28px;line-height:1.4}
 .immersive-home .welcome-subtitle{font-size:15px;color:#a8b7c1;margin-top:10px;letter-spacing:.2px}

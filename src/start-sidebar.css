@@ -1,37 +1,52 @@
 /* A permanent navigation rail; the unpinned task panel floats over content. */
 .shell .sidebar[hidden],.shell .history-search[hidden]{display:none!important}
 .shell .primary-nav{gap:8px;z-index:44}
+/* One rail icon size for every entry; lucide's 24px default made the five
+   buttons look uneven because only the home glyph had an explicit size. */
+.shell .primary-nav svg{display:block;width:20px;height:20px}
 .shell .primary-nav .rail-home{margin-bottom:3px}
-.rail-home img{display:block;width:26px;height:26px;object-fit:contain}
-.immersive-home .rail-home img{filter:invert(1)}
 .rail-divider{display:block;width:22px;height:1px;background:#83918a26;margin:5px auto 9px}
 .shell .primary-nav .rail-settings{margin-top:auto}
-.shell .sidebar{width:248px;padding:20px 12px 12px}
-.shell .sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 22px;padding:0 4px 0 10px;min-height:34px}
-.shell .sidebar-heading .brand{font-size:24px;font-weight:650;letter-spacing:-.6px;margin:0;padding:0;line-height:34px}
+/* The heading's first row sits on the same centreline as the rail's home icon
+   (44px from the top). Deriving it from padding means every icon-size change
+   shifts it again, so the row height is pinned instead: 34px tall, centred on
+   44px, which leaves 27px above it. */
+/* The heading's first row sits on the same centreline as the rail's home icon
+   (44px from the top). Deriving it from padding means every icon-size change
+   shifts it again, so the row height is pinned instead: 34px tall, centred on
+   44px, which leaves 27px above it. */
+.shell .sidebar{width:248px;padding:27px 12px 12px}
+.shell .sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:0 4px 0 10px;height:34px;min-height:34px}
+.shell .sidebar>.sidebar-new{display:flex;align-items:center;gap:8px;width:100%;height:34px;min-height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#e6e3dc;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.sidebar-new svg{display:block;width:14px;height:14px;flex-shrink:0;color:#b7bec3}
+.shell .sidebar>.sidebar-new:hover{background:#ffffff0c}
+.shell .sidebar>.history-search+.task-history,.shell .sidebar>.sidebar-new+.history-search[hidden]+.task-history{margin-top:14px}
+.shell .sidebar-heading .brand{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:650;letter-spacing:-.6px;margin:0;padding:0;line-height:34px}
+.brand-logo{display:block;width:26px;height:26px;flex-shrink:0;object-fit:contain}
+.immersive-home .brand-logo,.studio-workspace .brand-logo{filter:invert(1)}
 .shell button.running-task{width:100%;margin:0 0 8px;border:0;border-radius:8px;background:transparent;font:inherit;text-align:left;cursor:pointer}
 .shell button.running-task:hover{background:#ffffff0c}
 .sidebar-heading-actions{display:flex;align-items:center;gap:3px}
-.shell .sidebar-icon{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#77817f;cursor:pointer;padding:6px}
-.sidebar-icon svg{display:block;width:21px;height:21px}
+.shell .sidebar-icon{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#77817f;cursor:pointer;padding:8px}
+.sidebar-icon svg{display:block;width:16px;height:16px}
 .shell .sidebar-icon:hover{background:#84908c15;color:#293a35}
 .immersive-home .sidebar-icon{color:#a3abb0}.immersive-home .sidebar-icon:hover{color:#eeeae4;background:#ffffff0c}
 .shell .sidebar .history-search{margin:14px 4px 0;font-size:11px}
 .shell .sidebar .history-search input{margin:0;border:0;background:transparent;padding:0}
-.shell .sidebar .history-search .bui-search{margin-top:7px}
+.shell .sidebar .history-search .ui-search{margin-top:7px}
 .sidebar-scrim{display:none}
 .sidebar-hover-edge{position:fixed;left:50px;top:0;bottom:0;width:10px;z-index:43;padding:0;border:0;background:transparent;cursor:default}
 .sidebar-hover-edge:focus-visible{outline:0;background:#a89d8733}
 .sidebar-hover-edge:after{content:'';display:block;position:absolute;left:2px;top:72px;width:3px;height:28px;border-radius:4px;background:#a5aaa433;opacity:0;transition:opacity 120ms ease}
 .sidebar-hover-edge:hover:after,.sidebar-hover-edge:focus-visible:after{opacity:1}
 .shell.sidebar-collapsed .sidebar:not([hidden]){display:flex;position:fixed;left:60px;top:8px;bottom:8px;width:264px;height:calc(100dvh - 16px);z-index:45;border:1px solid #dce2dc;border-radius:16px;box-shadow:12px 12px 44px #0002;background:#f7f8f5;overflow:hidden}
-.immersive-home.sidebar-collapsed .sidebar:not([hidden]){background:#101317;border-color:#ffffff16;box-shadow:12px 12px 44px #0008}
+.immersive-home.sidebar-collapsed .sidebar:not([hidden]){background:var(--shell-raised);border-color:#ffffff16;box-shadow:12px 12px 44px #0008}
 .shell.sidebar-collapsed .sidebar .sidebar-bottom{margin-top:auto}
 @media(max-width:850px){
- .shell .primary-nav{gap:6px;height:48px;min-height:48px}.shell .primary-nav .rail-home{margin:0}.shell .primary-nav button{width:36px;height:36px}.rail-home img{width:24px;height:24px}.rail-divider{width:1px;height:20px;margin:0 3px}.shell .primary-nav .rail-settings{margin:0 0 0 auto}
+ .shell .primary-nav{gap:6px;height:48px;min-height:48px}.shell .primary-nav .rail-home{margin:0}.shell .primary-nav button{width:36px;height:36px}.shell .primary-nav svg{width:19px;height:19px}.rail-divider{width:1px;height:20px;margin:0 3px}.shell .primary-nav .rail-settings{margin:0 0 0 auto}
  .sidebar-hover-edge{display:none}
  .shell .sidebar:not([hidden]),.shell.sidebar-collapsed .sidebar:not([hidden]){display:flex;position:fixed;left:8px;top:56px;bottom:8px;width:min(296px,calc(100vw - 32px));height:calc(100dvh - 64px);padding:18px 12px 14px;z-index:45;overflow:hidden;border:1px solid #dbe2db;border-radius:16px;box-shadow:12px 0 40px #0004;background:#f7f8f5}
- .immersive-home .sidebar:not([hidden]),.immersive-home.sidebar-collapsed .sidebar:not([hidden]){background:#101317;border-color:#ffffff16}
+ .immersive-home .sidebar:not([hidden]),.immersive-home.sidebar-collapsed .sidebar:not([hidden]){background:var(--shell-raised);border-color:#ffffff16}
  .shell .sidebar-icon{width:40px;height:40px}
  .shell .sidebar-scrim{display:block;position:fixed;inset:48px 0 0;z-index:43;border:0;padding:0;border-radius:0;background:#0008;cursor:default}
  .shell .sidebar:not([hidden]) .task-history{min-height:0}.shell .sidebar:not([hidden]) .sidebar-bottom{margin-top:auto}

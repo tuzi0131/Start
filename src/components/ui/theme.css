@@ -1,0 +1,227 @@
+/* Start workbench theme for the Watermelon UI primitives in this folder.
+ * Only the workbench uses it; generated pages keep Semi and assets/theme.css.
+ * No Tailwind preflight: legacy page CSS relies on browser defaults, so the
+ * reset below is limited to elements rendered by these primitives. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+@source "./";
+
+:root {
+  /* Workbench surfaces: one scale shared by the home shell and the task shell.
+   * Three steps only — page (deepest), chrome (rail + sidebar), raised (cards,
+   * composer, popovers). Anything that needs to sit above the page uses raised. */
+  --page: oklch(0.209 0.004 264.477);
+  --canvas: oklch(0.231 0.004 264.487);
+  --surface: oklch(0.26 0.006 271.191);
+  /* Named aliases so page CSS reads intent, not a raw step number. */
+  --shell-page: #07090c;
+  --shell-chrome: #0a0d10;
+  --shell-raised: #101317;
+  --inset: oklch(0.243 0.004 264.492);
+  --hover: oklch(0.289 0.006 271.22);
+  --hover-2: oklch(0.318 0.007 274.747);
+  --ink: oklch(0.964 0.002 247.839);
+  --ink-2: oklch(0.731 0.008 260.731);
+  --ink-3: oklch(0.541 0.01 264.484);
+  --line: oklch(0.308 0.006 258.354);
+  --line-strong: oklch(0.356 0.007 264.474);
+  --line-soft: oklch(0.278 0.006 258.354);
+  --field: oklch(0.293 0.006 271.223);
+  --accent: oklch(0.68 0.173 253.301);
+  --accent-ink: oklch(0.788 0.113 248.33);
+  --accent-tint: oklch(0.68 0.173 253.301 / 0.16);
+  --green: oklch(0.705 0.154 153.814);
+  --green-tint: oklch(0.705 0.154 153.814 / 0.14);
+  --orange: oklch(0.746 0.156 55.642);
+  --orange-tint: oklch(0.746 0.156 55.642 / 0.14);
+  --red: oklch(0.666 0.18 21.433);
+  --red-tint: oklch(0.666 0.18 21.433 / 0.14);
+  --shadow-hairline: 0 0 0 1px var(--line);
+  --shadow-btn: 0 0 0 1px oklch(1 0 0 / 0.1), 0 1px 2px oklch(0 0 0 / 0.3);
+  --shadow-card: 0 0 0 1px oklch(1 0 0 / 0.11), 0 1px 2px oklch(0 0 0 / 0.2), 0 2px 6px oklch(0 0 0 / 0.2);
+  --shadow-raised: 0 0 0 1px oklch(1 0 0 / 0.13), 0 2px 10px oklch(0 0 0 / 0.22);
+  --shadow-overlay: 0 0 0 1px oklch(1 0 0 / 0.15), 0 8px 28px oklch(0 0 0 / 0.34);
+
+  /* Watermelon semantic roles. `--accent` above is Start's blue, so the
+   * Watermelon "accent" (hover surface) is exposed as --ui-accent. */
+  --ui-background: var(--page);
+  --ui-foreground: var(--ink);
+  --ui-card: var(--surface);
+  --ui-popover: oklch(0.205 0.004 264.47);
+  --ui-popover-foreground: var(--ink);
+  --ui-primary: var(--ink);
+  --ui-primary-foreground: var(--canvas);
+  --ui-secondary: var(--surface);
+  --ui-secondary-foreground: var(--ink);
+  --ui-muted: var(--inset);
+  --ui-muted-foreground: var(--ink-2);
+  --ui-accent: var(--hover);
+  --ui-accent-foreground: var(--ink);
+  --ui-destructive: var(--red);
+  --ui-border: var(--line);
+  --ui-input: var(--line-strong);
+  --ui-field: var(--inset);
+  --ui-ring: var(--accent);
+  --ui-overlay: oklch(0 0 0 / 0.53);
+
+  /* Overlay stacking: page chrome tops out at 45 (sidebar). */
+  --z-dialog: 80;
+  --z-popover: 1000;
+  --z-tooltip: 1010;
+  --z-toast: 1100;
+}
+
+@theme inline {
+  --color-background: var(--ui-background);
+  --color-foreground: var(--ui-foreground);
+  --color-card: var(--ui-card);
+  --color-card-foreground: var(--ui-foreground);
+  --color-popover: var(--ui-popover);
+  --color-popover-foreground: var(--ui-popover-foreground);
+  --color-primary: var(--ui-primary);
+  --color-primary-foreground: var(--ui-primary-foreground);
+  --color-secondary: var(--ui-secondary);
+  --color-secondary-foreground: var(--ui-secondary-foreground);
+  --color-muted: var(--ui-muted);
+  --color-muted-foreground: var(--ui-muted-foreground);
+  --color-accent: var(--ui-accent);
+  --color-accent-foreground: var(--ui-accent-foreground);
+  --color-destructive: var(--ui-destructive);
+  --color-border: var(--ui-border);
+  --color-input: var(--ui-input);
+  --color-field: var(--ui-field);
+  --color-ring: var(--ui-ring);
+  --color-overlay: var(--ui-overlay);
+
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --font-mono: "SF Mono", Menlo, ui-monospace, monospace;
+
+  /* Radii: chips 4, menu items 6, controls 8, cards 12, dialogs 16, buttons pill. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: var(--shadow-btn);
+  --shadow-md: var(--shadow-raised);
+  --shadow-lg: var(--shadow-overlay);
+}
+
+@layer base {
+  :where([data-slot]:not([data-slot=bare-button])) {
+    box-sizing: border-box;
+    margin: 0;
+    border: 0 solid var(--ui-border);
+    font-family: var(--font-sans);
+  }
+  :where(button, input, textarea)[data-slot]:not([data-slot=bare-button]) {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  :where([data-slot]) svg { flex-shrink: 0; }
+  :where([data-slot=dialog-content], [data-slot=alert-dialog-content]) :where(h2, p) { margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot] {
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* The legacy `input:focus-visible` outline does not include textarea, so it
+ * stacked a second ring on Input only. New fields keep the shared component ring. */
+[data-slot="input"]:focus-visible,
+[data-slot="textarea"]:focus-visible,
+[data-slot="select-trigger"]:focus-visible {
+  outline: none;
+}
+
+/* Workbench chrome that used to target Beautiful UI class names.
+ * Unlayered so it wins over the primitive utilities. */
+/* Workbench icons are Hugeicons, rendered through <HugeiconsIcon>. One stroke
+   width and one set of caps keeps the rail, sidebar and header at the same
+   optical weight; call sites pass strokeWidth, this is the fallback. */
+[data-slot] svg, .shell svg{stroke-linecap:round;stroke-linejoin:round}
+.sidebar > [data-slot="button"] {
+  height: auto;
+  min-height: 40px;
+  justify-content: flex-start;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  padding: 0 12px;
+}
+.sidebar > [data-slot="button"]:hover:not(:disabled) { background: var(--hover); }
+.studio-workspace header [data-slot="button"] { font-size: 12px; }
+/* Breadcrumb trail: the parent crumb reads as muted text until hover/focus. */
+.ui-breadcrumb-link[data-slot="button"] {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  color: var(--ink-2);
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+.ui-breadcrumb-link[data-slot="button"]:hover:not(:disabled) {
+  color: var(--ink);
+  text-decoration: none;
+}
+.ui-breadcrumb-link[data-slot="button"]:focus-visible { outline-offset: 3px; }
+/* Browser default list padding would indent the trail away from the page title. */
+.ui-breadcrumb-list,
+.ui-breadcrumb-item { margin: 0; padding: 0; list-style: none; }
+/* Legacy `.breadcrumb span` adds 14px side margins and a light color to every
+   span; keep the trail on its own compact rhythm instead. */
+.ui-breadcrumb li > .ui-breadcrumb-sep { margin: 0; color: var(--ink-3); }
+.ui-breadcrumb li > .ui-breadcrumb-current { margin: 0; color: var(--ink); }
+.error > [data-slot="button"] { display: block; margin-top: 10px; }
+.ui-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.ui-dialog-copy { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+.ui-disclosure-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ui-disclosure-trigger:hover { background: var(--hover, #ffffff10); }
+.ui-disclosure-trigger > span { min-width: 0; overflow-wrap: anywhere; }
+.ui-disclosure-chevron { width: 16px; height: 16px; transition: transform 180ms ease; }
+.ui-disclosure-trigger[data-state="open"] .ui-disclosure-chevron { transform: rotate(180deg); }
+.ui-disclosure-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ui-disclosure-body { padding: 4px 6px 8px; }
+.ui-disclosure-panel[data-state="closed"] { display: none; }
+.start-projects .sp-toolbar .ui-search { flex: 1; min-width: 180px; max-width: 360px; }
+.start-projects .sp-toolbar .ui-select { width: 132px; }
+.history-search .ui-search { margin-top: 8px; }
+.catalog-filters { display: flex; gap: 8px; align-items: center; }
+.catalog-filters .ui-search { flex: 1; min-width: 0; }
+.catalog-filters .ui-select { width: 168px; }
+.sp-loading { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+@media (max-width: 850px) {
+  .mobile-projects [data-slot="select-trigger"],
+  .mobile-projects [data-slot="button"] { min-height: 44px; font-size: 13px; }
+  .start-projects .sp-toolbar .ui-search { flex-basis: 100%; max-width: none; }
+  .start-projects .sp-toolbar .ui-select { flex: 1; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-disclosure-chevron { transition: none; }
+}

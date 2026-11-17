@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {SearchField} from './beautiful-ui/controls';
+import {SearchField,Spinner} from './components/ui';
 import './start-systems.css';
 
 type Entry={id:string;name:string;status:string;sourceUrl:string;statusEvidence:string;notes:{id:string;text:string}[];components:{id:string;name:string;status:string}[];semi:null|{exportName:string;version:string;mappingLevel:string;declarations:{path:string}[]}};
@@ -15,12 +15,13 @@ export function StartSystems({load}:{load:()=>Promise<CatalogData>}){
   const entries=(data?.entries||[]).filter(entry=>!needle||entry.name.toLocaleLowerCase().includes(needle)||entry.components.some(item=>item.name.toLocaleLowerCase().includes(needle)));
   const current=data?.entries.find(entry=>entry.id===selected)||entries[0];
   return <div className="start-systems">
-    <header className="sys-intro">
-      <div><h1>设计规范</h1><p>JF Matrix · 506 个变量 · 8 个集合。生成页面时使用这套规范，并映射到 Semi Design。目前只有这一套。</p></div>
+    <div className="sys-intro">
+      <h1>设计规范</h1>
+      <p className="sys-desc">JF Matrix · 506 个变量 · 8 个集合。生成页面时使用这套规范，并映射到 Semi Design。目前只有这一套。<a className="sys-source" href="https://www.figma.com/design/dNrmUgy4BvaHbY8UxRNqDG" target="_blank" rel="noreferrer">打开 Figma 设计资产 ↗</a></p>
       {data&&<p className="sys-coverage">{data.coverage.families} 个家族 · {data.coverage.components} 个结构 · {data.coverage.legacy} 个 Legacy</p>}
-    </header>
+    </div>
     {error&&<p role="alert">{error}</p>}
-    {!data&&!error&&<p className="sys-coverage">正在读取本机组件目录…</p>}
+    {!data&&!error&&<p className="sys-coverage is-loading" role="status"><Spinner className="mr-2 inline"/>正在读取本机组件目录…</p>}
     {data&&<div className="sys-layout">
       <div className="sys-list">
         <SearchField label="搜索组件家族" placeholder="搜索家族或组件" value={query} onChange={setQuery}/>

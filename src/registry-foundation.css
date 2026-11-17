@@ -1,4 +1,5 @@
 /* Derived from official registry foundation. Tokens scoped to actions; no preflight or gallery base rules. Original retained in vendor. */
+@layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "shadow-plugin/unprefixed";
@@ -60,7 +61,9 @@
 .immersive-home .bui-action,
 .studio-workspace,
 .studio-workspace .bui-action,
-body.studio-on {
+body.studio-on,
+.bui-dialog,
+.bui-dialog .bui-action {
   --page: oklch(0.209 0.004 264.477);
   --canvas: oklch(0.231 0.004 264.487);
   --surface: oklch(0.26 0.006 271.191);

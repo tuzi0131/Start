@@ -23,7 +23,7 @@ npm start
 
 项目使用自己的 `node_modules/.bin/codex`，不替换全局安装。复用本机 CLI 登录，默认模型 `gpt-6-astra`；真实生成使用该账户的 Codex 用量，与 Cursor 的开发订阅及 GitHub 登录分开。不要把凭据写进代码、聊天或仓库。黑洞和流光动画不调用模型。
 
-可选环境变量为 `PORT`、`AGENT_MODEL`、`CODEX_BIN`、`CHROME_BIN`、`START_AGENT_HARNESS`、`START_HARNESS_DIR`、`START_INSPECTION_ROOT`。应用直接读取进程环境，不会自动读取 `.env`；具体默认值见交接说明。默认生成链路仍是一次性 `codex exec`。设置 `START_AGENT_HARNESS=app-server` 后，新的对话走项目内 Codex `0.166.0` 的 App Server，启动命令是 `node_modules/.bin/codex app-server --stdio`。会话使用 `thread/start`、`thread/resume`、`turn/start`、`turn/steer`、`turn/interrupt`。旧的 `/api/generate` 和 `/api/cancel` 会返回 409，避免同一条消息走两套链路。设计工具只给这个 MCP 服务预审批；shell 仍受 `approvalPolicy: never` 约束。例如自定义 Chrome：
+可选环境变量为 `PORT`、`AGENT_MODEL`、`CODEX_BIN`、`CHROME_BIN`、`START_AGENT_HARNESS`、`START_HARNESS_DIR`、`START_INSPECTION_ROOT`、`START_APP_SERVER_RPC_MS`。应用直接读取进程环境，不会自动读取 `.env`；具体默认值见交接说明。默认生成链路仍是一次性 `codex exec`。本机双击 `启动 JF Studio.command` 会设置 `START_AGENT_HARNESS=app-server`。直接执行 `npm start` 仍走旧链路。设置该变量后，新的对话走项目内 Codex `0.166.0` 的 App Server，启动命令是 `node_modules/.bin/codex app-server --stdio`。会话使用 `thread/start`、`thread/resume`、`turn/start`、`turn/steer`、`turn/interrupt`。旧的 `/api/generate` 和 `/api/cancel` 会返回 409，避免同一条消息走两套链路。设计工具只给这个 MCP 服务预审批；shell 仍受 `approvalPolicy: never` 约束。例如自定义 Chrome：
 
 ```sh
 CHROME_BIN='/absolute/path/to/chrome' npm test

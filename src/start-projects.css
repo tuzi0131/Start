@@ -1,17 +1,91 @@
 /* 项目 page: task cards with thumbnails. Scoped to this page; home, sidebar and task workspace are untouched. */
 .section-page.start-projects-page{max-width:1180px}
-.start-projects{--sp-ink:#222a29;--sp-muted:#68736f;--sp-line:#e3e7e3;margin-top:20px}
-.start-projects .sp-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.start-projects .sp-header h1{margin:0;font-size:26px;line-height:1.3;letter-spacing:-.4px;color:var(--sp-ink)}
+.start-projects{--sp-ink:#222a29;--sp-muted:#68736f;--sp-line:#e3e7e3;margin-top:0}
+.start-projects .sp-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* Title keeps its own line box; the description sits to its right on the same
+   baseline, 4px away. Actions centre on the title's line box, not the block. */
+.start-projects .sp-heading{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
+.start-projects .sp-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-height:33.8px}
+.start-projects .sp-header-actions .folder-create{flex:1 0 220px;margin:0}
+.start-projects .sp-folder{margin-top:8px}
+.start-projects .sp-folder-head,.start-projects .sp-loose{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:18px 0 10px}
+.start-projects .sp-folder h2,.start-projects .sp-loose{margin:0;font-size:15px;font-weight:650;color:var(--sp-ink)}
+.start-projects .sp-folder-head span{color:var(--sp-muted);font-size:12px;font-variant-numeric:tabular-nums}
+.start-projects .sp-folder-head .folder-actions{margin-left:auto}
+.start-projects .sp-folder-empty,.start-projects .sp-move-error{margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--sp-muted)}
+.start-projects .sp-move-error{color:#a04a40}
+.start-projects .sp-item{position:relative;min-width:0}
+.start-projects .sp-item .folder-move{position:absolute;top:8px;right:8px;z-index:2}
+.start-projects .sp-item:has(.folder-move[open]){z-index:4}
+.start-projects .sp-item .folder-move summary{height:26px;padding:0 9px;border-radius:999px;background:#101317d0;color:#eeeae4;font-size:12px}
+/* Card action: icon only. On pointer devices it stays hidden until the card is
+   hovered or the icon is focused; touch devices always show it so it is tappable. */
+.start-projects .sp-item .folder-move.is-icon summary{display:grid;place-items:center;width:26px;padding:0;background:#101317a6;color:#e6e3dc;opacity:1;transition:opacity .15s ease}
+.start-projects .sp-item .folder-move.is-icon summary svg{display:block;width:16px;height:16px}
+@media(hover:hover) and (pointer:fine){
+ .start-projects .sp-item .folder-move.is-icon summary{opacity:0}
+ .start-projects .sp-item:hover .folder-move.is-icon summary,
+ .start-projects .sp-item .folder-move.is-icon[open] summary,
+ .start-projects .sp-item .folder-move.is-icon summary:focus-visible{opacity:1}
+}.start-projects .sp-header h1{margin:0;font-size:26px;line-height:1.3;letter-spacing:-.4px;color:var(--sp-ink)}
 .start-projects .sp-header p{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--sp-muted)}
-.start-projects .sp-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 16px}
-.start-projects .sp-toolbar .bui-search{flex:1;min-width:180px;max-width:360px}
-.start-projects .sp-toolbar .bui-picker{width:132px}
+.start-projects .sp-heading p{flex:0 1 auto;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.start-projects .sp-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:30px 0 30px}
+.start-projects .sp-toolbar .ui-search{flex:1;min-width:180px;max-width:360px}
+.start-projects .sp-toolbar .ui-select{width:132px}
 .start-projects .sp-view{display:flex;gap:2px;margin-left:auto;padding:3px;border-radius:8px;background:#e7ebe5}
 .start-projects .sp-view button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:#66756b}
 .start-projects .sp-view button[aria-pressed=true]{background:#fff;color:#293e30;box-shadow:0 1px 3px #253d2910}
 .start-projects .sp-view svg{display:block;width:16px;height:16px}
-.start-projects .sp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.start-projects .sp-projects,.start-projects .sp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.start-projects .sp-project{display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%;min-height:176px;padding:16px;border:1px solid var(--sp-line);border-radius:12px;background:#fff;color:var(--sp-ink);font:inherit;text-align:left}
+.start-projects .sp-project:hover:enabled{border-color:#c9d3c9;box-shadow:0 4px 14px #253d2912}
+.start-projects .sp-project-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#eef1ec;color:#4d5c56}
+.start-projects .sp-project-icon svg{display:block;width:20px;height:20px}
+.start-projects .sp-project-copy{display:flex;flex-direction:column;gap:4px;width:100%;min-width:0}
+.start-projects .sp-project-copy strong{overflow:hidden;font-size:15px;font-weight:650;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.start-projects .sp-project-copy span{display:-webkit-box;min-height:40px;overflow:hidden;font-size:13px;line-height:1.55;color:var(--sp-muted);-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.start-projects .sp-project-meta{display:flex;justify-content:space-between;gap:12px;width:100%;margin-top:auto;font-size:12px;line-height:1.4;color:var(--sp-muted);font-variant-numeric:tabular-nums}
+/* List view uses the Watermelon Table primitive: rows, cells and colours all come
+   from the component, so it follows the theme tokens instead of local overrides.
+   Only column widths and the in-cell links are page-specific. */
+.start-projects .sp-table{margin-top:0}
+.start-projects .sp-table [data-slot="table-cell"],
+.start-projects .sp-table [data-slot="table-head"]{padding:8px 10px}
+.start-projects .sp-table [data-slot="table-head"]{height:34px;font-size:12px;font-weight:600;color:var(--sp-muted)}
+.start-projects .sp-table [data-slot="table-row"]:last-child{border-bottom:0}
+/* Equal-width data columns: the leading type/thumbnail cell keeps a fixed width
+   and the remaining columns share what is left, so no column looks accidental. */
+/* Browsers default tables to `separate` + 2px spacing; without preflight that
+   leaves a gap between cells, so a hovered row shows the page colour through the
+   seams. Collapse the model and drop the spacing. */
+.start-projects .sp-table{table-layout:fixed;width:100%;border-collapse:collapse;border-spacing:0}
+
+.start-projects .sp-w-thumb{width:64px}
+.start-projects .sp-w-actions{width:120px;text-align:right}
+.start-projects .sp-w-time,.start-projects .sp-w-count,.start-projects .sp-w-versions,.start-projects .sp-w-status,.start-projects .sp-w-name{width:auto;color:var(--sp-muted);font-size:12px;font-variant-numeric:tabular-nums}
+.start-projects .sp-w-name{color:var(--sp-ink)}
+/* Project overview: 类型 fixed, the four data columns split evenly. */
+.start-projects .sp-table.is-projects col,
+.start-projects .sp-table.is-tasks col{width:auto}
+/* Buttons inside cells keep the row's typography. */
+.start-projects .sp-row-link{display:block;max-width:100%;overflow:hidden;padding:0;border:0;background:none;color:var(--sp-ink);font:inherit;font-weight:500;text-align:left;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.start-projects .sp-row-link:hover{text-decoration:underline}
+.start-projects .sp-row-clip{display:block;max-width:100%;overflow:hidden;color:var(--sp-muted);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.start-projects .sp-row-icon{display:grid;place-items:center;flex-shrink:0;color:var(--sp-muted)}
+/* The folder glyph is a prefix of the name, not a separate column: 4px to the
+   text and aligned to the cell's own padding so it lines up with the header. */
+.start-projects .sp-name-cell{display:flex;align-items:center;gap:4px;min-width:0;padding-left:0}
+.start-projects .sp-name-cell .sp-row-link{min-width:0}
+.start-projects .sp-row-icon svg{width:14px;height:14px}
+.start-projects .sp-row-thumb{display:block;width:44px;height:28px;overflow:hidden;padding:0;border:0;border-radius:4px;background:var(--sp-inset,#22262b);cursor:pointer}
+.start-projects .sp-row-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.start-projects .sp-row-thumb.is-text{display:grid;place-items:center;font-size:10px;color:var(--sp-muted)}
+/* Actions column: the buttons sit flush right and stay on one line. */
+.start-projects .sp-table [data-slot="table-cell"].sp-w-actions{overflow:visible}
+.start-projects .sp-table .folder-actions.is-row{justify-content:flex-end}
+.start-projects .sp-row-muted{color:var(--sp-muted)}
+.start-projects .sp-table .sp-status{font-size:12px}
 .start-projects .sp-card{display:flex;flex-direction:column;width:100%;height:100%;padding:0;overflow:hidden;border:1px solid var(--sp-line);border-radius:12px;background:#fff;color:var(--sp-ink);font:inherit;text-align:left}
 .start-projects .sp-card:hover:enabled{border-color:#c9d3c9;box-shadow:0 4px 14px #253d2912}
 .start-projects .sp-card[aria-current]{border-color:#65836b;box-shadow:0 0 0 2px #65836b22}
@@ -28,18 +102,43 @@
 .start-projects .sp-status.is-passed{color:#527966}.start-projects .sp-status.is-passed:before{background:#4f8a68}
 .start-projects .sp-status.is-warnings{color:#8a6a2a}.start-projects .sp-status.is-warnings:before{background:#c08a2e}
 .start-projects .sp-status.is-failed{color:#a04a40}.start-projects .sp-status.is-failed:before{background:#c0554a}
-.start-projects .sp-list.is-list{grid-template-columns:minmax(0,1fr);gap:8px}
-.start-projects .is-list .sp-card{flex-direction:row;align-items:stretch}
-.start-projects .is-list .sp-thumb{width:128px;border-bottom:0;border-right:1px solid var(--sp-line)}
-.start-projects .is-list .sp-body{flex:1;justify-content:center;gap:4px;padding:10px 14px}
-.start-projects .is-list .sp-prompt{min-height:0;-webkit-line-clamp:1}
 .start-projects .sp-empty{margin-top:20px;padding:40px 20px;border:1px dashed #d5ddd5;border-radius:12px;text-align:center;color:var(--sp-muted)}
 .start-projects .sp-empty strong{display:block;font-size:15px;color:var(--sp-ink)}
 .start-projects .sp-empty p{margin:4px 0 0;font-size:13px}
 @media(max-width:850px){
- .start-projects .sp-toolbar .bui-search{flex-basis:100%;max-width:none}
- .start-projects .sp-toolbar .bui-picker{flex:1;width:auto}
- .start-projects .sp-list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+ .start-projects .sp-toolbar .ui-search{flex-basis:100%;max-width:none}
+ .start-projects .sp-toolbar .ui-select{flex:1;width:auto}
+ .start-projects .sp-projects,.start-projects .sp-list{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
  .start-projects .sp-body{padding:10px 12px 12px}
- .start-projects .is-list .sp-thumb{width:96px}
+ /* The table scrolls sideways on narrow screens instead of losing columns. */
+ .start-projects .sp-table [data-slot="table-head"]{font-size:11px}
+ .start-projects .sp-w-time,.start-projects .sp-w-versions{display:none}
 }
+
+/* Table-footer pager, following Watermelon's pagination-15 arrangement but at
+   the list's own visual weight: no filled surface and no outer border, just a
+   hairline above it. The rows above carry no chrome, so a boxed tray here read
+   heavier than the data it sits under. */
+.start-projects .ui-pager{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:4px;padding:10px 2px 0;background:transparent;border-radius:0}
+/* The rule only belongs under the borderless list. Cards already carry their own
+   edges, so a full-width line under them reads as a stray separator. */
+.start-projects .sp-table+.ui-pager{border-top:1px solid var(--sp-line)}
+.start-projects .ui-pager-rows{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.start-projects .ui-pager-label{color:var(--sp-muted);font-size:12px;white-space:nowrap}
+.start-projects .ui-pager-size .ui-select{width:64px;min-width:64px}
+.start-projects .ui-pager-size button[data-slot="select-trigger"]{height:26px;padding:0 6px;border-color:transparent;border-radius:5px;background:transparent;font-size:12px;color:var(--sp-muted)}
+.start-projects .ui-pager-size button[data-slot="select-trigger"]:hover{background:#ffffff0c;color:var(--sp-ink)}
+/* Match the pager's own arrow size; the shared Select renders a 16px chevron. */
+.start-projects .ui-pager-size button[data-slot="select-trigger"] svg{width:12px;height:12px;opacity:.7}
+.start-projects .ui-pager-right{display:flex;align-items:center;gap:14px;margin-left:auto;flex-wrap:wrap}
+.start-projects .ui-pager-count{margin:0;color:var(--sp-muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.start-projects .ui-pager-count strong{color:var(--sp-ink);font-weight:600}
+.start-projects .ui-pager-nav{margin:0;width:auto}
+.start-projects .ui-pager-nav [data-slot="pagination-content"]{gap:1px}
+.start-projects .ui-pager-nav button[data-slot="pagination-link"]{height:26px;min-width:26px;padding:0 6px;border:0;border-radius:5px;background:transparent;box-shadow:none;font-size:12px;font-weight:400;color:var(--sp-muted)}
+.start-projects .ui-pager-nav button[data-slot="pagination-link"]:hover:enabled{background:#ffffff0c;color:var(--sp-ink)}
+.start-projects .ui-pager-nav button[data-slot="pagination-link"][data-active="true"]{background:#ffffff10;color:var(--sp-ink);font-weight:600}
+.start-projects .ui-pager-nav button[data-slot="pagination-link"]:disabled{opacity:.35;cursor:not-allowed}
+.start-projects .ui-pager-nav button[data-slot="pagination-link"] svg{display:block;width:13px;height:13px}
+.start-projects .ui-pager-nav [data-slot="pagination-ellipsis"]{height:26px;width:20px}
+.start-projects .ui-pager-nav [data-slot="pagination-ellipsis"] svg{width:13px;height:13px}

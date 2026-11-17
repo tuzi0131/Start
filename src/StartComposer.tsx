@@ -19,6 +19,34 @@ const Plus=()=> <path d="M12 5v14M5 12h14"/>;
 const Folder=()=> <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3Z"/>;
 const Chevron=()=> <path d="m8 10 4 4 4-4"/>;
 function Icon({children}:{children:ReactNode}){return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{children}</svg>;}
+const hintLines=['做一个带搜索和筛选的列表页','做一个分组字段的表单页','做一个客户详情页','做一个任务工作台','做一个带指标和趋势的仪表盘'];
+const staticHint='今天，想把什么想法变成界面？';
+type HintPhase='typing'|'holding'|'deleting'|'pausing';
+function useReducedMotion(){
+  const [reduced,setReduced]=useState(false);
+  useEffect(()=>{const media=window.matchMedia('(prefers-reduced-motion: reduce)');const apply=()=>setReduced(media.matches);apply();media.addEventListener('change',apply);return()=>media.removeEventListener('change',apply);},[]);
+  return reduced;
+}
+function ComposerHint(){
+  const reduced=useReducedMotion();
+  const [index,setIndex]=useState(0);
+  const [count,setCount]=useState(0);
+  const [phase,setPhase]=useState<HintPhase>('typing');
+  useEffect(()=>{
+    if(reduced)return;
+    const text=hintLines[index];
+    const delay=phase==='holding'?1900:phase==='pausing'?320:phase==='deleting'?22:42;
+    const timer=window.setTimeout(()=>{
+      if(phase==='typing'){if(count<text.length)setCount(count+1);else setPhase('holding');}
+      else if(phase==='holding')setPhase('deleting');
+      else if(phase==='deleting'){if(count>0)setCount(count-1);else setPhase('pausing');}
+      else{setIndex((index+1)%hintLines.length);setCount(0);setPhase('typing');}
+    },delay);
+    return()=>window.clearTimeout(timer);
+  },[reduced,index,count,phase]);
+  const text=reduced?hintLines[0]:hintLines[index].slice(0,count);
+  return <div className="start-composer-hint" aria-hidden="true"><span>{text}</span>{!reduced&&<span className="start-composer-hint-caret"/>}</div>;
+}
 
 export function StartComposer({value,busy,connected,placeholder,submitLabel,specLabel='JF Matrix',onChange,onSubmit,onStop,onCatalog,onSpec,onProjects,onHistory}:Props){
   const textarea=useRef<HTMLTextAreaElement>(null),fileInput=useRef<HTMLInputElement>(null),workspace=useRef<HTMLDetailsElement>(null);
@@ -44,10 +72,12 @@ export function StartComposer({value,busy,connected,placeholder,submitLabel,spec
     }catch{setFileError('文件读取失败，请重试。');}
   }
   function openWorkspace(action:()=>void){if(workspace.current)workspace.current.open=false;action();}
+  const typingHint=!placeholder&&!value&&!busy&&!inputFocused;
   return <div className="start-composer" aria-busy={busy}>
     <BorderBeam className="composer-input-beam" size="md" colorVariant="colorful" theme="dark" borderRadius={20} duration={3.6} strength={.95} brightness={1.5} saturation={1.05} glowSize={.65} staticColors active={inputFocused} css={composerBeamCss} onFocusCapture={()=>setInputFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setInputFocused(false);}}>
     <div className="start-composer-surface" onClick={event=>{if(event.target===event.currentTarget)textarea.current?.focus();}}>
-      <textarea ref={textarea} aria-label="产品需求" aria-describedby="start-composer-help" placeholder={placeholder||'今天，想把什么想法变成界面？'} value={value} maxLength={12000} onChange={event=>onChange(event.target.value)} onKeyDown={event=>{if((event.metaKey||event.ctrlKey)&&event.key==='Enter'&&!event.nativeEvent.isComposing&&!event.repeat){event.preventDefault();if(value.trim())onSubmit();}}}/>
+      {typingHint&&<ComposerHint/>}
+      <textarea ref={textarea} aria-label="产品需求" aria-describedby="start-composer-help" placeholder={placeholder||(typingHint?'':staticHint)} value={value} maxLength={12000} onChange={event=>onChange(event.target.value)} onKeyDown={event=>{if((event.metaKey||event.ctrlKey)&&event.key==='Enter'&&!event.nativeEvent.isComposing&&!event.repeat){event.preventDefault();if(value.trim())onSubmit();}}}/>
       <div className="start-composer-toolbar">
         <div className="start-composer-tools">
           <input ref={fileInput} type="file" accept=".txt,.md,text/plain,text/markdown" hidden onChange={event=>{void importText(event.target.files?.[0]);event.target.value='';}}/>

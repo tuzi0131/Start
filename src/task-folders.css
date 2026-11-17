@@ -1,0 +1,75 @@
+.folder-create,.folder-rename{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.folder-create{margin:0 4px 8px}
+.folder-create input,.folder-rename input{height:32px;min-width:0;flex:1;padding:0 10px;border:1px solid #ffffff22;border-radius:8px;background:#0c0f12;color:#f4f1ea;font:inherit}
+.folder-create p,.folder-rename p,.folder-actions p,.folder-error{flex-basis:100%;margin:0;color:#e08a80;font-size:12px;line-height:1.4}
+.folder-actions{display:inline-flex;align-items:center;gap:2px}
+/* Text actions used inside table rows: quiet until hover, never a card chrome. */
+.folder-actions.is-row{gap:4px;justify-content:flex-end}
+.row-action{display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:5px;background:transparent;color:var(--sp-muted,#68736f);font:inherit;line-height:1;cursor:pointer}
+.row-action svg{display:block;width:14px;height:14px}
+.row-action:hover:enabled{background:#ffffff10;color:var(--sp-ink,#e9e7e1)}
+.row-action.is-danger{color:#c9756a}
+.row-action.is-danger:hover:enabled{background:#3a1f1c;color:#f3c2bb}
+/* The move menu doubles as the "编辑" text action inside rows. */
+.folder-move.is-text{position:relative}
+.folder-move.is-text summary{display:grid;place-items:center;width:26px;height:26px;padding:0;border-radius:5px;color:var(--sp-muted,#68736f);font-size:12px;line-height:1}
+.folder-move.is-text summary svg{display:block;width:14px;height:14px}
+.folder-move.is-text summary:hover{background:#ffffff10;color:var(--sp-ink,#e9e7e1)}
+.folder-move{position:relative;flex:none}
+.folder-move summary{display:grid;place-items:center;height:28px;padding:0 8px;border-radius:7px;color:#9aa3a6;font-size:12px;list-style:none;cursor:pointer}
+.folder-move summary::-webkit-details-marker{display:none}
+.folder-move:not([open]) > .folder-move-menu{display:none}
+.folder-move.folder-manage summary svg{width:16px;height:16px;display:block}
+.folder-move.folder-manage summary{width:28px;padding:0}
+.folder-move-menu button.is-danger{color:#e8a49b}
+.folder-move-sep{display:block;height:1px;margin:4px 6px;background:#ffffff14}
+.folder-move-menu button.is-danger:hover:enabled{background:#3a1f1c;color:#f3c2bb}
+.folder-move summary:hover{background:#ffffff0c;color:#eeeae4}
+.folder-move-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:6;display:grid;min-width:168px;max-width:220px;padding:4px;border:1px solid #ffffff1c;border-radius:10px;background:#161b20;box-shadow:0 10px 28px #0008}
+.folder-move-menu button{width:100%;min-height:32px;padding:6px 8px;border:0;border-radius:7px;background:transparent;color:#eeeae4;font:inherit;text-align:left;cursor:pointer}
+.folder-move-menu button:hover:enabled{background:#ffffff10}
+.folder-move-menu button[aria-current=true]{color:#c8b99b}
+.folder-move-menu button:disabled{cursor:default;opacity:.55}
+
+/* Sidebar task tree: 项目 / 最近 sections, quiet rows, actions on hover. */
+.shell .sidebar .task-history{display:flex;flex-direction:column;gap:18px;padding-top:4px}
+/* Cancel the panel's 12px right padding so the bar sits flush with the border
+   instead of 13px inside it. The rows keep the same right inset through padding,
+   so hover fills still stop short of the edge. */
+.shell .sidebar .task-history{margin-right:-13px;padding-right:13px}
+.shell .sidebar .task-history::-webkit-scrollbar{width:8px}
+.shell .sidebar .task-history::-webkit-scrollbar-track{background:transparent}
+.side-section{display:flex;flex-direction:column;gap:1px}
+.side-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;height:28px;padding:0 4px 0 10px;font-size:12px}
+.side-section-head h3{margin:0;font-size:inherit;font-weight:400;line-height:1;color:#7f878d}
+.shell .sidebar .side-section-action{display:grid;place-items:center;width:24px;height:24px;min-height:0;padding:0;border:0;border-radius:6px;background:transparent;color:#8b9298;cursor:pointer}
+/* Icon size tracks the 12px label it sits next to. */
+.side-section-action svg{display:block;width:12px;height:12px}
+.shell .sidebar .side-section-action:hover{background:#ffffff0c;color:#eeeae4}
+.folder-block{display:flex;flex-direction:column;gap:1px}
+.folder-head{position:relative;display:flex;align-items:center;min-width:0}
+.folder-toggle{display:flex;align-items:center;gap:8px;flex:1;min-width:0;height:32px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#d4d8db;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.folder-toggle:hover{background:#ffffff0c;color:#eeeae4}
+.folder-icon{width:13px;height:13px;flex-shrink:0;color:#9aa1a7}
+.folder-toggle em{flex:1;min-width:0;overflow:hidden;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+.folder-items{display:flex;flex-direction:column;gap:1px}
+.folder-empty{margin:4px 10px 4px 34px;color:#6e767c;font-size:12px;line-height:1.4}
+.folder-empty.is-root{margin-left:10px}
+.shell .sidebar .folder-more{display:flex;align-items:center;height:30px;padding:0 10px 0 34px;border:0;border-radius:8px;background:transparent;color:#7f878d;font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.shell .sidebar .folder-more:hover{background:#ffffff0a;color:#c9ced2}
+.task-row{position:relative;display:flex;align-items:center;min-width:0}
+.shell .sidebar .task-row .project{flex:1;min-width:0;width:auto;min-height:32px;padding:6px 30px 6px 10px;border-radius:8px;font-size:13px;line-height:20px;color:#d4d8db}
+.shell .sidebar .folder-items .task-row .project{padding-left:34px}
+/* Row and folder menus overlay the end of the line so titles keep full width. */
+.task-row .folder-move,.folder-head .folder-actions{position:absolute;right:4px;top:50%;translate:0 -50%}
+.task-row .folder-move.is-icon summary,.folder-head .folder-manage summary{width:24px;height:24px;padding:0;border-radius:6px;background:#1a1e23;color:#a3abb0}
+.task-row .folder-move.is-icon summary svg{display:block;width:15px;height:15px}
+.task-row .folder-move.is-icon summary:hover,.folder-head .folder-manage summary:hover{background:#262b31;color:#eeeae4}
+.task-row:has(.folder-move[open]),.folder-head:has(.folder-move[open]){z-index:5}
+@media(hover:hover) and (pointer:fine){
+ .side-section-action,.task-row .folder-move.is-icon summary,.folder-head .folder-manage summary{opacity:0;transition:opacity .12s ease}
+ .side-section:hover>.side-section-head .side-section-action,.side-section-action:focus-visible,
+ .task-row:hover .folder-move summary,.task-row:focus-within .folder-move summary,.task-row .folder-move[open] summary,
+ .folder-head:hover .folder-manage summary,.folder-head:focus-within .folder-manage summary,.folder-head .folder-move[open] summary{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.side-section-action,.task-row .folder-move summary,.folder-head .folder-manage summary{transition:none}}

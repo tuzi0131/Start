@@ -14,6 +14,7 @@ input.on('line',line=>{
   if(message.method==='initialize'){send({id:message.id,result:{userAgent:'codex/0.166.0',platformFamily:'test',platformOs:'test'}});return;}
   if(message.method==='thread/start'){
     const id='thr_'+Object.keys(state.sessions).length;
+    state.lastDeveloperInstructions=message.params?.developerInstructions||'';
     session(id);save();
     send({id:message.id,result:{thread:{id,sessionId:id,status:'idle'}}});
     send({method:'thread/started',params:{thread:{id}}});
@@ -23,7 +24,9 @@ input.on('line',line=>{
   if(message.method==='thread/turns/list'){send({id:message.id,result:{turns:session(message.params.threadId).turns.map(turn=>({id:turn.id,status:turn.status}))}});return;}
   if(message.method==='turn/start'){
     const current=session(message.params.threadId);
-    const turn={id:'turn_'+(current.turns.length+1),status:'inProgress',text:textOf(message.params)};
+    const text=textOf(message.params);
+    if(text.includes('启动失败一次')&&!current.failedOnce){current.failedOnce=true;save();send({id:message.id,error:{code:-32000,message:'turn start failed once'}});return;}
+    const turn={id:'turn_'+(current.turns.length+1),status:'inProgress',text};
     current.turns.push(turn);current.active=turn.id;save();
     send({id:message.id,result:{turn:{id:turn.id,status:turn.status}}});
     send({method:'turn/started',params:{threadId:message.params.threadId,turn:{id:turn.id,status:'inProgress'}}});
@@ -31,7 +34,7 @@ input.on('line',line=>{
     if(turn.text.includes('保持运行'))return;
     if(turn.text.includes('工具')){
       send({method:'item/started',params:{threadId:message.params.threadId,turnId:turn.id,item:{id:'call_1',type:'mcpToolCall',tool:'typecheck_design'}}});
-      send({method:'item/completed',params:{threadId:message.params.threadId,turnId:turn.id,item:{id:'call_1',type:'mcpToolCall',tool:'typecheck_design',status:'completed'}}});
+      send({method:'item/completed',params:{threadId:message.params.threadId,turnId:turn.id,item:{id:'call_1',type:'mcpToolCall',tool:'typecheck_design',status:'completed',result:{content:[{type:'text',text:'{"ok":true,"source":"App.tsx"}'}]}}}});
       send({method:'item/agentMessage/delta',params:{threadId:message.params.threadId,turnId:turn.id,itemId:'msg_1',delta:'已根据类型错误改完。'}});
     }else send({method:'item/agentMessage/delta',params:{threadId:message.params.threadId,turnId:turn.id,itemId:'msg_1',delta:'只讨论，不生成。'}});
     turn.status='completed';current.active=null;save();
@@ -39,6 +42,8 @@ input.on('line',line=>{
     return;
   }
   if(message.method==='turn/steer'){
+    state.lastSteerText=textOf(message.params);
+    save();
     const current=session(message.params.threadId);
     if(current.active!==message.params.expectedTurnId){send({id:message.id,error:{code:-32600,message:'expectedTurnId does not match the active turn'}});return;}
     send({id:message.id,result:{turnId:current.active}});

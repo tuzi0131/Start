@@ -1,4 +1,4 @@
-import {RailButton} from './beautiful-ui/controls';
+import {Button} from './components/ui';
 
 const scenarios=[
   {id:'customers',title:'客户管理',description:'让每一次跟进，都有迹可循',prompt:'做一个客户管理页面，包含搜索、状态筛选和新增客户弹窗',icon:<><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m3 9v-2a6 6 0 0 0-3-5"/></>},
@@ -10,10 +10,10 @@ const scenarios=[
 export function StartScenarios({disabled,onChoose}:{disabled:boolean;onChoose:(prompt:string)=>void}){
   return <section className="starter start-scenarios" aria-labelledby="start-scenarios-title">
     <div className="scenario-heading"><h2 id="start-scenarios-title">或者，从一个场景开始</h2><span>为工作而设计</span></div>
-    {scenarios.map((scene,index)=><RailButton className="scenario-card" disabled={disabled} key={scene.id} onClick={()=>onChoose(scene.prompt)}>
+    {scenarios.map((scene,index)=><Button variant="bare" className="scenario-card" disabled={disabled} key={scene.id} onClick={()=>onChoose(scene.prompt)}>
       <span className="scene-top"><svg className="scenario-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{scene.icon}</svg><span aria-hidden="true">{String(index+1).padStart(2,'0')}</span></span>
       <strong>{scene.title}</strong><span className="scene-description">{scene.description}</span>
       <svg className="scene-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-    </RailButton>)}
+    </Button>)}
   </section>;
 }

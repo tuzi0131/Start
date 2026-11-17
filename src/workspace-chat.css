@@ -1,0 +1,80 @@
+/* Workbench thread layout. Borderless document flow: the user's request is a
+   bubble, Start's reply is prose. Folding, spinners and focus rings come from
+   components/ui; only layout and the thought-chain connectors live here. */
+.ui-chat-thread{display:flex;flex-direction:column;gap:28px}
+.ui-chat-turn{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+.ui-chat-role{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.4;color:var(--ink-3)}
+.ui-chat-role>span{font-variant-numeric:tabular-nums}
+.ui-chat-role.is-user{justify-content:flex-end}
+
+/* User request: right-aligned bubble. Start's reply below stays plain prose, so
+   the asymmetry marks who is speaking without wrapping every answer in a card. */
+.ui-chat-user{display:flex;justify-content:flex-end;padding-left:56px}
+.ui-chat-user-stack{display:flex;flex-direction:column;gap:6px;align-items:flex-end;max-width:100%;min-width:0}
+.ui-chat-user-body{max-width:100%;padding:8px 13px;border-radius:12px;background:var(--field);color:var(--ink);font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.ui-chat-reply{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ui-chat-text{margin:0;font-size:14px;line-height:1.75;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.ui-chat-caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;translate:0 -.5px;border-radius:1px;background:var(--ink-2);vertical-align:text-bottom;animation:ui-chat-caret-blink 1s step-end infinite}
+@keyframes ui-chat-caret-blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ---- Thought chain ---- */
+.ui-chat-thought-run{min-width:0}
+.ui-chat-thought-badge{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:var(--red-tint);color:var(--red);font-size:11px;line-height:1}
+
+/* The shared Disclosure trigger is a full-width row with the chevron trailing on
+   the right. Inside the chain the chevron leads and points right, so the whole
+   block reads as an outline. */
+.ui-chat-thought-run .ui-disclosure-trigger{justify-content:flex-start;gap:6px;width:fit-content;min-height:24px;margin:0 -6px;padding:4px 6px;border-radius:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.ui-chat-thought-run > .ui-disclosure > .ui-disclosure-trigger{color:var(--ink-2)}
+.ui-chat-thought-run .ui-disclosure-trigger > span:first-child{display:flex;align-items:center;gap:6px}
+.ui-chat-thought-run .ui-disclosure-chevron{order:-1;width:13px;height:13px;transform:rotate(0deg)}
+.ui-chat-thought-run .ui-disclosure-trigger[data-state="open"] .ui-disclosure-chevron{transform:rotate(90deg)}
+.ui-chat-thought-run .ui-disclosure-body{padding:0}
+.ui-chat-thought-head-title{font-size:12px}
+
+/* The list draws the connector; each item paints only its own segment, so
+   nesting needs no extra markup. */
+.ui-chat-thought-list{position:relative;display:flex;flex-direction:column;gap:2px;margin:4px 0 0;padding:0;list-style:none}
+.ui-chat-thought-list.is-root{margin-top:6px}
+.ui-chat-thought{position:relative;min-width:0}
+.ui-chat-thought:not(:last-child):before{content:'';position:absolute;left:9px;top:22px;bottom:-2px;width:1px;background:var(--line)}
+.ui-chat-thought.is-error:not(:last-child):before{background:color-mix(in srgb,var(--red) 40%,var(--line))}
+
+.ui-chat-thought-row{display:flex;align-items:flex-start;gap:8px;width:100%;min-width:0;padding:4px 6px 4px 4px;border-radius:8px}
+/* Step rows use the Disclosure trigger; reset its row-level styling to match a
+   plain row while keeping hover and focus from the primitive. */
+.ui-chat-thought-disclosure > .ui-disclosure-trigger{align-items:flex-start;width:100%;min-height:0;padding:4px 6px 4px 4px;font-size:inherit}
+.ui-chat-thought-disclosure > .ui-disclosure-trigger > span:first-child{flex:1;min-width:0}
+.ui-chat-thought-disclosure > .ui-disclosure-body{padding:0 0 0 30px}
+
+.ui-chat-thought-icon{display:grid;place-items:center;flex-shrink:0;width:18px;height:18px;border-radius:50%;background:var(--field);color:var(--ink-3);box-shadow:0 0 0 1px var(--line)}
+.ui-chat-thought-icon svg{display:block;width:11px;height:11px}
+.ui-chat-thought-spinner{width:11px;height:11px}
+.ui-chat-thought-icon.is-success{background:var(--green-tint);color:var(--green);box-shadow:0 0 0 1px color-mix(in srgb,var(--green) 28%,transparent)}
+.ui-chat-thought-icon.is-error,.ui-chat-thought-icon.is-abort{background:var(--red-tint);color:var(--red);box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 28%,transparent)}
+.ui-chat-thought-icon.is-loading{background:var(--accent-tint);color:var(--accent-ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
+
+.ui-chat-thought-copy{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.ui-chat-thought-title{overflow:hidden;font-size:12.5px;font-weight:500;line-height:1.5;color:var(--ink);text-overflow:ellipsis}
+.ui-chat-thought-desc{overflow:hidden;font-size:12px;line-height:1.5;color:var(--ink-3);text-overflow:ellipsis;white-space:nowrap}
+.ui-chat-thought-desc.is-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.ui-chat-thought-footer{flex-shrink:0;margin-left:auto;font-size:11px;line-height:1.5;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.ui-chat-thought-content{margin:2px 0 4px;padding:2px 0 2px 12px;border-left:1px solid var(--line);color:var(--ink-2);font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+/* Nested chains indent and keep their own connector. */
+.ui-chat-thought-list .ui-chat-thought-list{margin-left:26px;margin-top:2px}
+
+/* ---- Run artifacts ---- */
+.ui-chat-files{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.ui-chat-files-label{flex:1 0 100%;color:var(--ink-3);font-size:12px;line-height:1.4}
+.ui-chat-files>button{display:inline-flex;align-items:center;gap:8px;max-width:100%;height:28px;padding:0 9px;border:0;border-radius:6px;background:var(--surface);box-shadow:var(--shadow-btn);color:var(--ink);font:12px ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer;transition:background-color 100ms}
+.ui-chat-files>button:hover{background:var(--hover)}
+.ui-chat-files>button[aria-pressed=true]{background:var(--hover-2)}
+.ui-chat-files>button>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui-chat-files>button>span+span{flex-shrink:0;color:var(--ink-3)}
+
+@media(prefers-reduced-motion:reduce){
+ .ui-chat-caret{animation:none}
+}
