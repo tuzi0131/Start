@@ -12,7 +12,7 @@ export function GravityVisual(){
   },[]);
   return <div className="black-hole-hero" ref={root}>
     <div className="black-hole-scene" data-mode="still" aria-hidden="true">
-      <img className="black-hole-still" src="/black-hole-silver-master-v1.png" alt="" width="2172" height="724" fetchPriority="high"/>
+      <img className="black-hole-still" src="./black-hole-silver-master-v1.png" alt="" width="2172" height="724" fetchPriority="high"/>
       <canvas className="black-hole-canvas"/>
     </div>
   </div>;
