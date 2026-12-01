@@ -37,6 +37,7 @@ CHROME_BIN='/absolute/path/to/chrome' npm test
 | `npm run build` | 生成主题/映射、TypeScript 检查、Vite 构建 |
 | `npm test` | 10 项编译、目录、类型、浏览器、导出与修复循环检查；不调用真实模型 |
 | `npm start` | 启动本机 Express 工作台 |
+| `npm run build:demo` | 打开展示用的 `demo/index.html`。只有界面，不调用本机 Agent |
 | `node scripts/build-catalog.mjs` | 从组件证据与当前 Semi 类型声明重建目录 |
 | `node scripts/smoke-agent.mjs` | 真实模型生成检查，会使用模型用量 |
 

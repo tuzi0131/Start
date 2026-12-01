@@ -124,6 +124,7 @@ API 包括 `GET /api/status`、`GET /api/projects`、`GET /api/catalog`、`POST 
 ## 验证与已知限制
 
 - 基线命令：`npm ci` → `npm run build` → `npm test`。测试自动创建被 Git 排除的 `data/`，不需要先启动服务器，也不调用真实模型。
+- `npm run build:demo` 生成 `demo/index.html`，可双击打开看界面。演示包不带会话令牌，也不会请求本机 Codex；点击生成只会说明不能调用本机 Agent。`demo/` 不进入 Git。
 - 后续 UI 修改用桌面和 390px 手机宽度检查：黑洞位置/文字可读性、抽屉固定和浮出、输入聚焦流光、页面类型与最近任务、设计规范页、版本缩略条、页面切换与动画释放、减少动态效果和无 WebGL 降级。
 - `scripts/smoke-agent.mjs` 和 `scripts/e2e*.mjs` 涉及真实生成；不是每次提交必跑。`scripts/*-review.mjs` 是各阶段的历史检查，可能依赖旧文案、4318 端口或已有任务，不能当成当前页面的完整验收。
 - Chrome 截图只检查 1440×900 / 390×844 的初始渲染，不检查所有业务流程，不做 Figma 像素对比或美观判断。
